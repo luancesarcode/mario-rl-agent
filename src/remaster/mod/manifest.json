@@ -1,0 +1,9 @@
+{
+  "name": "MarioRL",
+  "namespace": "UFPE",
+  "version_number": "1.0.0",
+  "website_url": "",
+  "description": "Observações e ações para o treinamento no Mundo 1-1",
+  "dependencies": [],
+  "extra": {"godot": {"authors": ["UFPE"], "compatible_mod_loader_version": ["7.0.1"], "compatible_game_version": ["1.1.0"]}}
+}

@@ -1,0 +1,44 @@
+# Execuções do estudo (plan.md, seção 8). Valores fixados pelo piloto de 26/11/2026
+# (plan.md, seção 8.1): DQN com rede-alvo a cada 2.000 decisões, PPO com n_steps 256.
+
+[piloto]
+# Semente 99: as sementes 0 a 4 ficam reservadas para o estudo.
+passos = 20000
+sementes = [99]
+execucoes = [
+    { algo = "dqn", recompensa = "R0", target_update = 2000 },
+    { algo = "dqn", recompensa = "R0", target_update = 10000 },
+    { algo = "ppo", recompensa = "R0", n_steps = 64 },
+    { algo = "ppo", recompensa = "R0", n_steps = 256 },
+]
+
+[etapa1]
+# DQN com as quatro recompensas. A ordem é por semente: se o tempo acabar,
+# todas as variantes ficam com o mesmo número de sementes.
+passos = 100000
+sementes = [0, 1, 2, 3, 4]
+execucoes = [
+    { algo = "dqn", recompensa = "R0", target_update = 2000 },
+    { algo = "dqn", recompensa = "R1", target_update = 2000 },
+    { algo = "dqn", recompensa = "R2", target_update = 2000 },
+    { algo = "dqn", recompensa = "R3", target_update = 2000 },
+]
+
+[etapa2]
+# PPO com a recompensa vencedora da etapa 1, informada com --recompensa.
+# O DQN dessa recompensa é reaproveitado da etapa 1.
+passos = 100000
+sementes = [0, 1, 2, 3, 4]
+execucoes = [
+    { algo = "ppo", recompensa = "VENCEDORA", n_steps = 256 },
+]
+
+[artigo]
+# Método do post de Dario Prawara Teh (2024), "Playing Super Mario with a PPO
+# Reinforcement Learning Agent": PPO CnnPolicy, lr 3e-6, n_steps 512, 300 mil passos
+# e a recompensa nativa do gym-super-mario-bros (variante RA). Duas sementes em paralelo.
+passos = 300000
+sementes = [0, 1]
+execucoes = [
+    { algo = "ppo", recompensa = "RA", perfil = "artigo" },
+]

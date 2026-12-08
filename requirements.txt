@@ -1,0 +1,12 @@
+gym-super-mario-bros
+nes-py
+gymnasium
+shimmy
+stable-baselines3[extra]
+torch
+numpy
+opencv-python
+matplotlib
+pandas
+pyyaml
+tensorboard

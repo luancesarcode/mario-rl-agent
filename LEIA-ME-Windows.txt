@@ -1,0 +1,22 @@
+Mario RL Agent no Windows
+
+Requisitos
+Windows 10 ou 11 de 64 bits, Python 3.12 de 64 bits e internet para instalar
+as dependências. No instalador do Python, mantenha Tcl/Tk e o Python Launcher.
+https://www.python.org/downloads/release/python-31210/
+
+O PyTorch também usa o Microsoft Visual C++ Redistributable x64 (v14).
+Instale ou atualize o pacote se o instalador do projeto apontar erro de DLL.
+https://aka.ms/vc14/vc_redist.x64.exe
+
+Como executar
+1. Extraia o ZIP inteiro para uma pasta local.
+2. Abra Instalar-Windows.bat e aguarde a instalação.
+3. Abra Assistir-IA.bat para ver o agente jogar o Mundo 1-1 ou Jogar.bat para
+   controlar o Mario e ver as sugestões do agente no painel.
+
+No modo manual, clique no jogo para receber o teclado. Use as setas para
+mover, Z para pular e X para correr. Feche o painel para encerrar.
+
+O executável avulso está em Jogo_base\Windows\SMB1R.exe.
+As mensagens de execução do agente ficam na janela do terminal e em logs\.
