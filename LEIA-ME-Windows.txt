@@ -10,8 +10,9 @@ Instale ou atualize o pacote se o instalador do projeto apontar erro de DLL.
 https://aka.ms/vc14/vc_redist.x64.exe
 
 Como executar
-1. Extraia o ZIP inteiro para uma pasta local.
-2. Abra Instalar-Windows.bat e aguarde a instalação.
+1. Extraia o ZIP inteiro para uma pasta local. Se baixou pelo GitHub, siga
+   o README.md para preparar o Remastered e colocar sua ROM em Jogo_base\Windows.
+2. Abra Instalar-Windows.bat e aguarde a mensagem "Tudo pronto".
 3. Abra Assistir-IA.bat para ver o agente jogar o Mundo 1-1 ou Jogar.bat para
    controlar o Mario e ver as sugestões do agente no painel.
 

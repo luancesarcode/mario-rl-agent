@@ -6,11 +6,27 @@ Agente de aprendizado por reforço que joga as quatro fases do Mundo 1 de **Supe
 
 ## Como executar no Windows
 
-Use Windows 10 ou 11 de 64 bits, Python 3.12 de 64 bits com Tcl/Tk e Python Launcher, e uma conexão de internet para instalar as dependências. Se o PyTorch indicar um erro de DLL na instalação, consulte as instruções sobre o Visual C++ Redistributable. [Guia de instalação no Windows](LEIA-ME-Windows.txt)
+Os modelos treinados acompanham o projeto. Para jogar, prepare o Remastered e uma ROM própria de *Super Mario Bros.* original para NES.
 
-1. Use a pasta `Jogo_base/` da entrega original. Em um clone novo, copie essa pasta inteira para a raiz do repositório. Ela contém o jogo base da versão 1.1-stable e os arquivos locais necessários à execução. O executável no Windows fica em `Jogo_base/Windows/SMB1R.exe`.
-2. Execute `Instalar-Windows.bat` para criar o ambiente `.venv` e instalar as dependências, incluindo o PyTorch para CPU.
-3. Abra `Assistir-IA.bat` para ver o PPO jogar o **Mundo 1-1**, ou `Jogar.bat` para jogar com sugestões do agente no painel.
+1. Na página do projeto no GitHub, clique em **Code → Download ZIP** e extraia o pacote. Você também pode clonar o repositório se já usa Git.
+2. No Windows 10 ou 11 de 64 bits, instale o Python 3.12 de 64 bits com Tcl/Tk e Python Launcher. [Instalador do Python](https://www.python.org/downloads/release/python-31210/#files)
+3. Extraia o pacote do Remastered 1.1 para `Jogo_base/Windows/`, na mesma pasta em que está `Instalar-Windows.bat`. Deixe sua ROM descompactada (`.nes`) ao lado de `SMB1R.exe`. Se você já tem a pasta `Jogo_base/` da entrega, pode copiá-la inteira para o projeto e seguir para o próximo passo. [Pacote oficial Windows.zip](https://github.com/JHDev2006/Super-Mario-Bros.-Remastered-Public/releases/download/1.1-stable/Windows.zip) · [Guia do Remastered sobre a ROM](https://github.com/JHDev2006/Super-Mario-Bros.-Remastered-Public/wiki/Frequently-Asked-Questions#how-can-i-dump-a-rom-of-super-mario-bros-to-play-smb1r)
+4. Dê dois cliques em `Instalar-Windows.bat`. Com internet, ele cria o ambiente `.venv` e instala as dependências, incluindo o PyTorch para CPU. Aguarde a mensagem **Tudo pronto**. [Ajuda para erros de DLL](LEIA-ME-Windows.txt)
+5. Abra `Assistir-IA.bat` para ver o PPO jogar o **Mundo 1-1** ou `Jogar.bat` para jogar com sugestões do agente no painel. O jogo pode levar alguns instantes para gerar os recursos a partir da ROM antes de abrir a fase.
+
+Confira se os arquivos ficaram nas pastas abaixo. Mantenha também as DLLs do `Windows.zip` ao lado do executável.
+
+```text
+mario-rl-agent/
+├── Instalar-Windows.bat
+├── Assistir-IA.bat
+├── Jogar.bat
+└── Jogo_base/
+    └── Windows/
+        ├── SMB1R.exe
+        ├── SMB1R.pck
+        └── sua-rom.nes
+```
 
 No modo manual, clique na área do jogo para dar foco ao teclado. Use as **setas** para mover, **Z** para pular e **X** para correr. Feche o painel para encerrar a sessão. Os registros do jogo ficam em `logs/`.
 
